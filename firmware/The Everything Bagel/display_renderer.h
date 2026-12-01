@@ -1,10 +1,8 @@
 #include "esphome.h"
 
-extern esphome::font::Font *montserrat_14;
-extern esphome::font::Font *montserrat_20;
-extern esphome::font::Font *montserrat_24;
-extern esphome::font::Font *droplet;
-extern esphome::font::Font *temperature;
+// The fonts (montserrat_14/20/24, thermometer, droplet) are the ids from the YAML `font:` block.
+// ESPHome declares them in main.cpp before this header is included, so no extern declarations
+// are needed here (redeclaring them breaks the build on current ESPHome versions).
 
 // Handles NaN while the sensor boots
 inline std::string format_sensor(const char* format, float val) {
