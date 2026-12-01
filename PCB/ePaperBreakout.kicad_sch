@@ -7292,7 +7292,7 @@
 		)
 		(uuid "44d77818-9f22-4f9e-82d1-945b1ac0e884")
 	)
-	(label "GND"
+	(label "3V3"
 		(at 82.55 151.13 0)
 		(effects
 			(font
@@ -7642,7 +7642,7 @@
 		)
 		(uuid "c9df274c-f7e2-4c22-9d5f-6a0baffd511e")
 	)
-	(label "3V3"
+	(label "GND"
 		(at 82.55 148.59 0)
 		(effects
 			(font
@@ -7788,7 +7788,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 229.87 106.68 0)
 			(effects
 				(font
@@ -7833,7 +7833,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 229.87 106.68 0)
 			(effects
 				(font
@@ -8153,7 +8153,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 217.17 111.76 0)
 			(effects
 				(font
@@ -8198,7 +8198,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 217.17 111.76 0)
 			(effects
 				(font
@@ -8432,7 +8432,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 229.87 121.92 0)
 			(effects
 				(font
@@ -8477,7 +8477,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 229.87 121.92 0)
 			(effects
 				(font
@@ -8645,7 +8645,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 229.87 111.76 0)
 			(effects
 				(font
@@ -8690,7 +8690,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 229.87 111.76 0)
 			(effects
 				(font
@@ -10009,7 +10009,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C2907034.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2906869.html"
 			(at 43.18 166.37 0)
 			(effects
 				(font
@@ -10027,7 +10027,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C2907034"
+		(property "LCSC Part no." "C2906869"
 			(at 43.18 166.37 90)
 			(effects
 				(font
@@ -11108,7 +11108,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 229.87 125.73 0)
 			(effects
 				(font
@@ -11153,7 +11153,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 229.87 125.73 0)
 			(effects
 				(font
@@ -11771,7 +11771,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 180.34 82.55 0)
 			(effects
 				(font
@@ -11816,7 +11816,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 180.34 82.55 0)
 			(effects
 				(font
@@ -11984,7 +11984,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 229.87 109.22 0)
 			(effects
 				(font
@@ -12029,7 +12029,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 229.87 109.22 0)
 			(effects
 				(font
@@ -12410,7 +12410,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 229.87 116.84 0)
 			(effects
 				(font
@@ -12455,7 +12455,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 229.87 116.84 0)
 			(effects
 				(font
@@ -13331,7 +13331,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C2907034.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2906869.html"
 			(at 43.18 176.53 0)
 			(effects
 				(font
@@ -13349,7 +13349,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C2907034"
+		(property "LCSC Part no." "C2906869"
 			(at 43.18 176.53 90)
 			(effects
 				(font
@@ -13409,7 +13409,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 228.6 78.74 0)
 			(effects
 				(font
@@ -13454,7 +13454,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 228.6 78.74 0)
 			(effects
 				(font
@@ -13835,7 +13835,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 222.25 78.74 0)
 			(effects
 				(font
@@ -13880,7 +13880,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 222.25 78.74 0)
 			(effects
 				(font

@@ -534,7 +534,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -597,7 +597,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -951,7 +951,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1014,7 +1014,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1671,53 +1671,6 @@
 			(layer "F.SilkS")
 			(uuid "fd092359-f972-416b-bd21-57e2f55d3085")
 		)
-		(fp_circle
-			(center -2.700102 2.600025)
-			(end -2.670104 2.600025)
-			(stroke
-				(width 0.059995)
-				(type solid)
-			)
-			(fill no)
-			(layer "Rescue")
-			(uuid "a59f1d44-dc7b-440e-9116-1ab67eaafb65")
-		)
-		(fp_poly
-			(pts
-				(xy -2.599873 2.600025) (xy -2.599873 -2.599975) (xy 2.600127 -2.599975) (xy 2.600127 2.600025)
-			)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(fill yes)
-			(layer "Rescue")
-			(uuid "dab5ab60-a871-4324-af0f-7e8e508e1e67")
-		)
-		(fp_poly
-			(pts
-				(xy -1.700102 0.999949) (xy -2.700102 0.999949) (xy -2.700102 -1.000025) (xy -1.700102 -1.000025)
-			)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(fill yes)
-			(layer "Rescue")
-			(uuid "ddd4798d-1ce5-4ea4-9e99-58097bd80f2d")
-		)
-		(fp_poly
-			(pts
-				(xy 1.700076 -1) (xy 2.700076 -1) (xy 2.700076 1) (xy 1.700076 1)
-			)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(fill yes)
-			(layer "Rescue")
-			(uuid "96c940a1-84ff-4c74-97c9-c884dd584ff2")
-		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 90)
 			(layer "F.Fab")
@@ -1790,7 +1743,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1853,7 +1806,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2207,7 +2160,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2270,7 +2223,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2600,9 +2553,10 @@
 		(at 127.762 92.6 -90)
 		(descr "JST SH series connector, SM04B-SRSS-TB (http://www.jst-mfg.com/product/pdf/eng/eSH.pdf), generated with kicad-footprint-generator")
 		(tags "connector JST SH horizontal")
-		(property "Reference" "I2C"
+		(property "Reference" "J7"
 			(at 0 -3.98 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "a6e03ca5-7e2c-498f-9a5b-da853b3d8751")
 			(effects
 				(font
@@ -2956,6 +2910,17 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "3c4a19e8-cff1-4d78-a90a-3f7121f60d03")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(fp_text user "I2C"
+			(at 0 -3.98 90)
+			(layer "F.SilkS")
+			(uuid "0b8e3f52-6a1d-4c2e-9f47-2d5a7c9e1b30")
 			(effects
 				(font
 					(size 1 1)
@@ -4821,7 +4786,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C2907034.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2906869.html"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4845,7 +4810,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C2907034"
+		(property "LCSC Part no." "C2906869"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5042,7 +5007,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5105,7 +5070,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5459,7 +5424,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5522,7 +5487,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6293,7 +6258,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6356,7 +6321,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7398,17 +7363,6 @@
 			(fill no)
 			(layer "F.Fab")
 			(uuid "a367f496-ba44-404f-a298-415a3fb81fe2")
-		)
-		(fp_circle
-			(center -7.769876 -2.349886)
-			(end -7.739903 -2.349886)
-			(stroke
-				(width 0.059995)
-				(type solid)
-			)
-			(fill no)
-			(layer "Rescue")
-			(uuid "13af78fa-d9fc-4352-bf39-b6fd25afef14")
 		)
 		(pad "1" smd rect
 			(at 5.737617 -1.57493 270)
@@ -9012,7 +8966,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C2907034.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2906869.html"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9036,7 +8990,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C2907034"
+		(property "LCSC Part no." "C2906869"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9233,7 +9187,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9296,7 +9250,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10862,7 +10816,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10925,7 +10879,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11279,7 +11233,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C96446.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C15849.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11342,7 +11296,7 @@
 				)
 			)
 		)
-		(property "LCSC Part no." "C96446"
+		(property "LCSC Part no." "C15849"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
