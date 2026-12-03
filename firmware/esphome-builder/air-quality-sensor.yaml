@@ -2,7 +2,7 @@
 # Needs the folder air-quality-sensor/ next to this file, see README.md.
 substitutions:
   language: de               # display language: de | en
-  show_detail_page: "false"  # "true": alternate main/detail page every 15 s; "false": main page only
+  show_detail_page: "false"  # "true": alternate main and detail page every 15 s
 
 esphome:
   name: air-quality-bedroom-simon
@@ -54,30 +54,34 @@ spi:
   mosi_pin: GPIO18
 
 font:
-  - file: gfonts://Material+Symbols+Outlined
-    id: thermometer
-    size: 20
-    glyphs: ["\U0000e1ff"]
-  - file: gfonts://Material+Symbols+Outlined
-    id: droplet
-    size: 20
-    glyphs: ["\U0000f87e"]
-  - file: gfonts://Montserrat
-    id: montserrat_14
+  - file: gfonts://Montserrat@600
+    id: montserrat_semibold_14
     size: 14
-    glyphs: &text_glyphs " %&,-.:°0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüß"
-  - file: gfonts://Montserrat
-    id: montserrat_18
+    glyphs: &co2_glyphs " -0123456789COmp"   # CO2 row only
+  - file: gfonts://Montserrat@800
+    id: montserrat_extrabold_14
+    size: 14
+    glyphs: *co2_glyphs
+  - file: gfonts://Montserrat@600
+    id: montserrat_semibold_18
     size: 18
     glyphs: " -.:0123456789ADFJMNOSabceglnoprtuvy"   # date and time only
-  - file: gfonts://Montserrat
-    id: montserrat_20
+  - file: gfonts://Montserrat@600
+    id: montserrat_semibold_20
     size: 20
-    glyphs: *text_glyphs
-  - file: gfonts://Montserrat
-    id: montserrat_24
+    glyphs: " %,-.°0123456789C"   # temperature and humidity only
+  - file: gfonts://Montserrat@600
+    id: montserrat_semibold_24
     size: 24
-    glyphs: *text_glyphs
+    glyphs: " ÄÖÜäöüßABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.-"   # status only
+  - file: gfonts://Montserrat
+    id: montserrat_regular_20
+    size: 20
+    glyphs: &row_glyphs " ,-.0123456789CMNOPVx"   # PM, VOC and NOx rows only
+  - file: gfonts://Montserrat@700
+    id: montserrat_bold_20
+    size: 20
+    glyphs: *row_glyphs
 
 image:
   - platform: file
@@ -86,10 +90,9 @@ image:
     type: binary
     resize: 80x80
   - platform: file
-    id: img_window_closed
-    file: air-quality-sensor/closed_window.png
+    id: img_window_open_small
+    file: air-quality-sensor/open_window_small.png
     type: binary
-    resize: 80x80
   - platform: file
     id: img_ok
     file: air-quality-sensor/ok.png
@@ -97,24 +100,15 @@ image:
     resize: 80x80
 
 globals:
-  - id: aq_display_action   # AQ_DISPLAY_* from aqi_algo.h
-    type: int
-    initial_value: "0"
+  - id: aq_ventilate
+    type: bool
+    initial_value: "false"
 
 time:
   - platform: homeassistant
     id: ha_time
 
 sensor:
-  # Outdoor values from Home Assistant for the ventilation advice. Point entity_id at your own
-  # sensors; while they are unavailable, no outdoor override happens.
-  - platform: homeassistant
-    id: ha_outdoor_pm25
-    entity_id: sensor.outdoor_pm25
-  - platform: homeassistant
-    id: ha_outdoor_co2
-    entity_id: sensor.outdoor_co2
-
   - platform: sen6x
     type: SEN66
     update_interval: 30s
@@ -172,12 +166,11 @@ script:
     then:
       - lambda: |-
           AQIAdvice advice = AQIAlgo::get_advice(
-              id(sen66_co2).state, id(sen66_pm25).state, id(sen66_voc).state, id(sen66_humidity).state,
-              id(ha_outdoor_co2).state, id(ha_outdoor_pm25).state);
+              id(sen66_co2).state, id(sen66_pm25).state, id(sen66_voc).state, id(sen66_humidity).state);
           id(aqi_status).publish_state(advice.status);
           id(aqi_action).publish_state(advice.action);
           id(aqi_reason).publish_state(advice.reason);
-          id(aq_display_action) = advice.display;
+          id(aq_ventilate) = advice.ventilate;
 
   # The only place that refreshes the display. epaper_spi rejects an update while the
   # previous one is still running ("Display already in state ..."), so wait for it.
@@ -226,12 +219,15 @@ display:
     rotation: 180
     pages:
       - lambda: |-
-          draw_main_screen(it, id(aq_display_action),
-              id(ha_time).now(), id(aqi_status).state, id(aqi_reason).state,
-              id(sen66_temp).state, id(sen66_humidity).state, id(sen66_co2).state);
-      # Detail page, shown only with show_detail_page: "true"
+          draw_main_screen(it, id(aq_ventilate), id(ha_time).now(), id(aqi_status).state,
+              {.temp = id(sen66_temp).state, .hum = id(sen66_humidity).state,
+               .pm1 = id(sen66_pm1).state, .pm25 = id(sen66_pm25).state, .pm4 = id(sen66_pm4).state,
+               .pm10 = id(sen66_pm10).state, .co2 = id(sen66_co2).state, .voc = id(sen66_voc).state,
+               .nox = id(sen66_nox).state});
+      # Second page, shown only with show_detail_page: "true"
       - lambda: |-
-          draw_detail_screen(it, id(ha_time).now(),
-              id(sen66_temp).state, id(sen66_humidity).state,
-              id(sen66_pm1).state, id(sen66_pm25).state, id(sen66_pm4).state, id(sen66_pm10).state,
-              id(sen66_co2).state, id(sen66_voc).state, id(sen66_nox).state);
+          draw_detail_screen(it, id(aq_ventilate), id(ha_time).now(), id(aqi_status).state,
+              {.temp = id(sen66_temp).state, .hum = id(sen66_humidity).state,
+               .pm1 = id(sen66_pm1).state, .pm25 = id(sen66_pm25).state, .pm4 = id(sen66_pm4).state,
+               .pm10 = id(sen66_pm10).state, .co2 = id(sen66_co2).state, .voc = id(sen66_voc).state,
+               .nox = id(sen66_nox).state});

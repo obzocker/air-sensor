@@ -11,8 +11,8 @@ Settings in the `substitutions:` at the top of the YAML:
 - `language` selects German (`de`, default) or English (`en`) for the display texts and the values
   of the three "AQI ..." text sensors. German uses `02.12.` and a decimal comma, English `Dec 02`
   and a decimal point. Entity names in Home Assistant stay the same.
-- `show_detail_page: "true"` alternates main and detail page every 15 s. With `"false"` (default)
-  only the main page is shown, redrawn when the minute changes.
+- `show_detail_page: "true"` alternates main and detail page every 15 s.
+  With `"false"` (default) there is no alternation and the main page is redrawn when the minute changes; it still turns into the detail page while several readings are not good.
 
 ## Installing with the ESPHome Builder
 
@@ -22,23 +22,43 @@ Settings in the `substitutions:` at the top of the YAML:
 2. In the ESPHome Builder, open the device, choose **Edit** and paste `air-quality-sensor.yaml`.
    Adjust `name`, `friendly_name`, `wifi.ap.ssid` and the `!secret` names to your device.
    **Save**, then **Install → Wirelessly**.
-3. Optional: set `entity_id` of `ha_outdoor_pm25` / `ha_outdoor_co2` to your own outdoor sensors.
-   If those entities don't exist, the advice uses indoor values only.
 
 ## Display
 
-- **Main page:** date and time, status, icon, CO2, temperature (one decimal) and humidity.
-  Below the icon, an action and its reason appear only when needed (a CO2 reason is left out
-  because CO2 has its own row):
-  - *Ventilate* / *Jetzt lüften* (open window icon): CO2 > 1500 ppm regardless of PM2.5, or
-    PM2.5 ≤ 35 µg/m³ with CO2 > 1000 ppm or VOC index ≥ 150.
-  - *Stay Closed* / *Fenster zu* (closed window icon): ventilating or "consider venting" would be
-    advised, but an outdoor sensor reports a higher PM2.5 or CO2 value than indoors.
-  - Otherwise the icon is a checkmark. Purifier, too dry, too humid and "consider venting" advice
-    appears only in the Home Assistant sensor "AQI Recommended Action".
-- **Detail page** (optional): PM1/2.5/4/10, temperature, humidity, CO2, VOC and NOx.
-- Until the first readings arrive, values show as `--` and no icon is drawn; until the clock is
-  synced, date and time show `----` and `--:--`.
+- **Main page:** date and time, status, icon, then CO2, temperature (one decimal) and humidity.
+  The icon shows the advice:
+  - Open window: ventilate.
+    That is CO2 > 1000 ppm, PM2.5 > 25 µg/m³ or rounded VOC index ≥ 150.
+    There is no outdoor sensor, so high PM2.5 is assumed to come from indoors (cooking, candles); with smoke outside, keep the window closed.
+  - Otherwise a checkmark.
+    Too dry, too humid and "consider venting" advice appears only in the Home Assistant sensor "AQI Recommended Action".
+
+  A reading that is not good is shown in bold below the icon.
+  Not good means CO2 > 800 ppm, PM2.5 > 15 µg/m³ or rounded VOC index ≥ 150, each of which makes the status at least *Moderate* / *Mittel*.
+  The VOC index is relative to the room's recent history (100 = usual), so it raises the status no further than that.
+  The page's text is set in Montserrat semi-bold for readability on e-paper.
+- **Detail page:** status, PM1/2.5/4/10, VOC and NOx, with the main page's bottom section (CO2, temperature, humidity).
+  Rows are regular, readings that are not good bold, including the CO2 row.
+  While ventilating is advised, a small open-window icon takes the place of the date.
+  The page replaces the main page while more than one reading is not good, and alternates with it when `show_detail_page` is `"true"`.
+- PM values from 100 µg/m³ on are shown without a decimal, and CO2 from 10000 ppm on without its unit, so they fit next to their label in bold.
+- Each reading shows `--` until it arrives.
+  Status, icon and bold readings wait for CO2, PM2.5, VOC and humidity.
+  Until the clock is synced, date and time show `----` and `--:--`.
+
+## Simulator
+
+`simulator/simulate.py` renders the pages for a set of example readings to PNG files, without a device.
+It compiles the real `aqi_algo.h` and `display_renderer.h` against a small mock of the ESPHome display API (`simulator/esphome_mock.h`), via the `ziglang` package, so no system compiler is needed.
+It draws the result with the fonts, glyph sets and icons from the YAML:
+
+```sh
+uv run simulator/simulate.py            # both languages, writes simulator/out/
+uv run simulator/simulate.py --lang de
+```
+
+It warns about glyphs missing from a font, text that runs off the display and texts closer than 3 px to each other.
+The example readings are the `SCENES` list in `simulate.py`.
 
 ## Changes compared to `The Everything Bagel/`
 
@@ -52,6 +72,9 @@ Settings in the `substitutions:` at the top of the YAML:
   uses the readings of one measurement instead of mixing in the previous one.
 - Images use `image: - platform: file` instead of the `defaults:`/`images:` block.
 - SEN66 keys renamed: `voc` → `voc_index`, `nox` → `nox_index` (the old keys are no longer accepted).
-- Larger date/time, CO2 on the main page, `closed_window.png` added, purifier icon removed.
+- Larger date/time, CO2 on the main page, purifier icon removed.
+- Action texts below the icon removed; readings that are not good are shown in bold instead, on the detail page when there are several.
+  The Material Symbols icon fonts are no longer needed.
+- No air purifier advice and no outdoor sensors: high PM2.5 also advises ventilating.
 - The XIAO ESP32-C6 external-antenna switch (GPIO3/GPIO14) is not included; add it back only
   if an external antenna is connected.

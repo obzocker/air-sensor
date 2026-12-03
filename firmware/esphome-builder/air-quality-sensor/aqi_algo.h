@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <string>
@@ -10,44 +11,78 @@
 #define AQ_T(en, de) en
 #endif
 
-// What the main page shows below the icon (the HA text sensors keep the detailed action)
-enum AQDisplayAction {
-  AQ_DISPLAY_NONE = 0,  // also for "consider venting", purifier, too dry/humid
-  AQ_DISPLAY_VENTILATE = 1,
-  AQ_DISPLAY_KEEP_CLOSED = 2,  // outdoor air is worse
+// Ordered from best to worst
+enum AQLevel { AQ_EXCELLENT, AQ_GOOD, AQ_MODERATE, AQ_FAIR, AQ_POOR };
+
+inline const char *aq_level_name(AQLevel level) {
+  switch (level) {
+    case AQ_POOR:
+      return AQ_T("Poor", "Schlecht");
+    case AQ_FAIR:
+      return AQ_T("Fair", "Mäßig");
+    case AQ_MODERATE:
+      return AQ_T("Moderate", "Mittel");
+    case AQ_GOOD:
+      return AQ_T("Good", "Gut");
+    default:
+      return AQ_T("Excellent", "Sehr gut");
+  }
+}
+
+// WHO 2021 based thresholds; the level rises above each limit: Good, Moderate, Fair, Poor
+inline AQLevel aq_level(float value, const float (&limits)[4]) {
+  int level = AQ_EXCELLENT;
+  while (level < AQ_POOR && value > limits[level]) level++;
+  return AQLevel(level);
+}
+
+inline AQLevel aq_co2_level(float co2) {
+  static const float LIMITS[4] = {600, 800, 1000, 1500};
+  return aq_level(co2, LIMITS);
+}
+
+inline AQLevel aq_pm25_level(float pm25) {
+  static const float LIMITS[4] = {5, 15, 25, 35};
+  return aq_level(pm25, LIMITS);
+}
+
+// Sensirion VOC Index is normal at 100. >=150 is Elevated/Actionable.
+static const float AQ_VOC_ELEVATED = 150;
+
+// The index is relative to the room's recent history, so it can only raise the status to Moderate.
+// The SEN66 reports it in 0.1 steps; rounded like the display, a shown 150 always counts.
+inline AQLevel aq_voc_level(float voc_index) {
+  return std::round(voc_index) >= AQ_VOC_ELEVATED ? AQ_MODERATE : AQ_EXCELLENT;
+}
+
+struct AQReadings {
+  float temp, hum, pm1, pm25, pm4, pm10, co2, voc, nox;
+};
+
+struct AQCauses {
+  bool co2 = false;
+  bool pm25 = false;
+  bool voc = false;
+  int count() const { return co2 + pm25 + voc; }
 };
 
 struct AQIAdvice {
   std::string status;
   std::string action;
   std::string reason;
-  AQDisplayAction display = AQ_DISPLAY_NONE;
+  bool ventilate = false;  // the display shows an open window
 };
 
 class AQIAlgo {
  public:
-  static AQIAdvice get_advice(float co2, float pm25, float voc_index, float humidity,
-                              float outdoor_co2, float outdoor_pm25) {
-    // NaN: sensors still booting
-    if (std::isnan(co2) || std::isnan(pm25) || std::isnan(voc_index) || std::isnan(humidity)) {
+  static AQIAdvice get_advice(float co2, float pm25, float voc_index, float humidity) {
+    if (!has_data(co2, pm25, voc_index, humidity)) {
       return {AQ_T("Starting", "Startet"), AQ_T("No Data", "Keine Daten"),
               AQ_T("Please Wait...", "Bitte warten...")};
     }
 
     AQIAdvice advice;
-
-    // Overall status (WHO 2021 based thresholds)
-    if (co2 > 1500 || pm25 > 35) {
-      advice.status = AQ_T("Poor", "Schlecht");
-    } else if (co2 > 1000 || pm25 > 25) {
-      advice.status = AQ_T("Fair", "Mäßig");
-    } else if (co2 > 800 || pm25 > 15) {
-      advice.status = AQ_T("Moderate", "Mittel");
-    } else if (co2 > 600 || pm25 > 5) {
-      advice.status = AQ_T("Good", "Gut");
-    } else {
-      advice.status = AQ_T("Excellent", "Sehr gut");
-    }
+    advice.status = aq_level_name(std::max({aq_co2_level(co2), aq_pm25_level(pm25), aq_voc_level(voc_index)}));
 
     auto make_reason = [](const char *prefix, float val, const char *suffix) {
       char buf[64];
@@ -56,13 +91,11 @@ class AQIAlgo {
     };
 
     static const char *const ACT_URGENT_VENT = AQ_T("Urgent Vent", "Jetzt lüften");
-    static const char *const ACT_PURIFIER = AQ_T("Run Purifier", "Luftreiniger");
     static const char *const ACT_VENTILATE = AQ_T("Ventilate", "Lüften");
     static const char *const ACT_TOO_DRY = AQ_T("Too Dry", "Zu trocken");
     static const char *const ACT_TOO_HUMID = AQ_T("Too Humid", "Zu feucht");
     static const char *const ACT_CONS_VENT = AQ_T("Cons. Vent", "Evtl. lüften");
     static const char *const ACT_NONE = AQ_T("No Actions", "Alles gut");
-    static const char *const ACT_KEEP_CLOSED = AQ_T("Keep Closed", "Fenster zu");
 
     static const char *const PM_UNIT = AQ_T("ug/m3", "µg/m³");
     static const char *const HUMIDITY = AQ_T("Humidity", "Feuchte");
@@ -73,17 +106,16 @@ class AQIAlgo {
       advice.action = ACT_URGENT_VENT;
       advice.reason = make_reason("CO2", co2, "ppm");
     } else if (pm25 > 35) {
-      advice.action = ACT_PURIFIER;
-      advice.reason = make_reason("PM", pm25, PM_UNIT);
-    } else if (voc_index >= 150) {
-      // Sensirion VOC Index is normal at 100. >=150 is Elevated/Actionable.
+      advice.action = ACT_URGENT_VENT;
+      advice.reason = make_reason("PM2.5", pm25, PM_UNIT);
+    } else if (aq_voc_level(voc_index) >= AQ_MODERATE) {
       advice.action = ACT_VENTILATE;
       advice.reason = make_reason(VOC_IDX, voc_index, "");
     } else if (pm25 > 25 && co2 > 1000) {
       advice.action = ACT_VENTILATE;
       advice.reason = AQ_T("PM & CO2 High", "PM & CO2 hoch");
     } else if (pm25 > 25) {
-      advice.action = ACT_PURIFIER;
+      advice.action = ACT_VENTILATE;
       advice.reason = make_reason("PM2.5", pm25, PM_UNIT);
     } else if (co2 > 1000) {
       advice.action = ACT_VENTILATE;
@@ -102,17 +134,17 @@ class AQIAlgo {
       advice.reason = AQ_T("Optimal Air", "Optimale Luft");
     }
 
-    // Don't advise venting when the outdoor air (from Home Assistant) is worse.
-    // A missing outdoor value is NaN and compares false.
-    const bool outdoor_is_worse = outdoor_pm25 > pm25 || outdoor_co2 > co2;
-    const bool venting = advice.action == ACT_URGENT_VENT || advice.action == ACT_VENTILATE;
-    if (outdoor_is_worse && (venting || advice.action == ACT_CONS_VENT)) {
-      advice.action = pm25 > 15 ? ACT_PURIFIER : ACT_KEEP_CLOSED;
-      advice.reason = AQ_T("Worse Outside", "Außen schlechter");
-      advice.display = AQ_DISPLAY_KEEP_CLOSED;
-    } else if (venting) {
-      advice.display = AQ_DISPLAY_VENTILATE;
-    }
+    advice.ventilate = advice.action == ACT_URGENT_VENT || advice.action == ACT_VENTILATE;
     return advice;
+  }
+
+  // NaN: sensors still booting
+  static bool has_data(float co2, float pm25, float voc_index, float humidity) {
+    return !std::isnan(co2) && !std::isnan(pm25) && !std::isnan(voc_index) && !std::isnan(humidity);
+  }
+
+  static AQCauses causes(const AQReadings &r) {
+    if (!has_data(r.co2, r.pm25, r.voc, r.hum)) return {};
+    return {aq_co2_level(r.co2) >= AQ_MODERATE, aq_pm25_level(r.pm25) >= AQ_MODERATE, aq_voc_level(r.voc) >= AQ_MODERATE};
   }
 };
