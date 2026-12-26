@@ -166,7 +166,10 @@ script:
     then:
       - lambda: |-
           AQIAdvice advice = AQIAlgo::get_advice(
-              id(sen66_co2).state, id(sen66_pm25).state, id(sen66_voc).state, id(sen66_humidity).state);
+              {.temp = id(sen66_temp).state, .hum = id(sen66_humidity).state,
+               .pm1 = id(sen66_pm1).state, .pm25 = id(sen66_pm25).state, .pm4 = id(sen66_pm4).state,
+               .pm10 = id(sen66_pm10).state, .co2 = id(sen66_co2).state, .voc = id(sen66_voc).state,
+               .nox = id(sen66_nox).state});
           id(aqi_status).publish_state(advice.status);
           id(aqi_action).publish_state(advice.action);
           id(aqi_reason).publish_state(advice.reason);

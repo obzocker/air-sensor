@@ -29,10 +29,10 @@ int main() {
   float co2, pm1, pm25, pm4, pm10, voc, nox, temp, hum;
   while (std::scanf("%63s %d %f %f %f %f %f %f %f %f %f", name, &page, &co2, &pm1, &pm25, &pm4, &pm10, &voc,
                     &nox, &temp, &hum) == 11) {
-    const AQIAdvice advice = AQIAlgo::get_advice(co2, pm25, voc, hum);
+    const AQReadings readings{temp, hum, pm1, pm25, pm4, pm10, co2, voc, nox};
+    const AQIAdvice advice = AQIAlgo::get_advice(readings);
     std::printf("scene\t%s\t%s\t%s\t%s\n", name, advice.status.c_str(), advice.action.c_str(),
                 advice.reason.c_str());
-    const AQReadings readings{temp, hum, pm1, pm25, pm4, pm10, co2, voc, nox};
     if (page == 0) {
       draw_main_screen(it, advice.ventilate, now, advice.status, readings);
     } else {

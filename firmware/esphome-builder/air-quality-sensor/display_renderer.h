@@ -81,12 +81,12 @@ inline void draw_detail_screen(esphome::display::Display &it, bool ventilate,
   draw_header(it, current_time, ventilate ? img_window_open_small : nullptr);
   draw_status(it, aqi_status);
 
-  draw_row(it, 52, "PM1", format_pm(r.pm1), false);
+  draw_row(it, 52, "PM1", format_pm(r.pm1), causes.pm1);
   draw_row(it, 73, "PM2.5", format_pm(r.pm25), causes.pm25);
-  draw_row(it, 94, "PM4", format_pm(r.pm4), false);
-  draw_row(it, 115, "PM10", format_pm(r.pm10), false);
+  draw_row(it, 94, "PM4", format_pm(r.pm4), causes.pm4);
+  draw_row(it, 115, "PM10", format_pm(r.pm10), causes.pm10);
   draw_row(it, 136, "VOC", format_sensor("%.0f", r.voc), causes.voc);
-  draw_row(it, 157, "NOx", format_sensor("%.0f", r.nox), false);
+  draw_row(it, 157, "NOx", format_sensor("%.0f", r.nox), causes.nox);
 
   draw_bottom_section(it, r, causes.co2);
 }
@@ -107,13 +107,17 @@ inline void draw_main_screen(esphome::display::Display &it, bool ventilate,
   draw_status(it, aqi_status);
 
   // No icon while booting, so the checkmark never shows without data.
-  if (AQIAlgo::has_data(r.co2, r.pm25, r.voc, r.hum)) {
+  if (AQIAlgo::has_data(r)) {
     it.image(61, 56, ventilate ? img_window_open : img_ok, ImageAlign::TOP_CENTER, AQ_INK, AQ_PAPER);
   }
 
   if (causes.co2) draw_row(it, 148, "CO2", format_sensor("%.0f", r.co2), true);
+  if (causes.pm1) draw_row(it, 148, "PM1", format_pm(r.pm1), true);
   if (causes.pm25) draw_row(it, 148, "PM2.5", format_pm(r.pm25), true);
+  if (causes.pm4) draw_row(it, 148, "PM4", format_pm(r.pm4), true);
+  if (causes.pm10) draw_row(it, 148, "PM10", format_pm(r.pm10), true);
   if (causes.voc) draw_row(it, 148, "VOC", format_sensor("%.0f", r.voc), true);
+  if (causes.nox) draw_row(it, 148, "NOx", format_sensor("%.0f", r.nox), true);
 
   // A bad CO2 value is already shown in bold below the icon.
   draw_bottom_section(it, r, false);

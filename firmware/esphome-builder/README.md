@@ -28,14 +28,13 @@ Settings in the `substitutions:` at the top of the YAML:
 - **Main page:** date and time, status, icon, then CO2, temperature (one decimal) and humidity.
   The icon shows the advice:
   - Open window: ventilate.
-    That is CO2 > 1000 ppm, PM2.5 > 25 µg/m³ or rounded VOC index ≥ 150.
+    That is any reading that is *Fair* / *Mäßig* or worse, or VOC index ≥ 150.
     There is no outdoor sensor, so high PM2.5 is assumed to come from indoors (cooking, candles); with smoke outside, keep the window closed.
   - Otherwise a checkmark.
     Too dry, too humid and "consider venting" advice appears only in the Home Assistant sensor "AQI Recommended Action".
 
   A reading that is not good is shown in bold below the icon.
-  Not good means CO2 > 800 ppm, PM2.5 > 15 µg/m³ or rounded VOC index ≥ 150, each of which makes the status at least *Moderate* / *Mittel*.
-  The VOC index is relative to the room's recent history (100 = usual), so it raises the status no further than that.
+  Not good means *Moderate* / *Mittel* or worse, see [Levels](#levels).
   The page's text is set in Montserrat semi-bold for readability on e-paper.
 - **Detail page:** status, PM1/2.5/4/10, VOC and NOx, with the main page's bottom section (CO2, temperature, humidity).
   Rows are regular, readings that are not good bold, including the CO2 row.
@@ -45,6 +44,25 @@ Settings in the `substitutions:` at the top of the YAML:
 - Each reading shows `--` until it arrives.
   Status, icon and bold readings wait for CO2, PM2.5, VOC and humidity.
   Until the clock is synced, date and time show `----` and `--:--`.
+
+## Levels
+
+The levels are the defaults of the Home Assistant [air-quality-card](https://github.com/KadenThomp36/air-quality-card) (v2.14.0), so the display and the card agree.
+A reading has a level from the given value on; the status is the worst level of all readings.
+
+| Reading | Good / Gut | Moderate / Mittel (bold) | Fair / Mäßig (bold) | Poor / Schlecht (bold) |
+|---|---|---|---|---|
+| CO2 (ppm) | 600 | 800 | 1000 | 1500 |
+| PM1, PM2.5 (µg/m³) | 5 | 15 | 25 | 35 |
+| PM4 (µg/m³) | 10 | 25 | 37.5 | 50 |
+| PM10 (µg/m³) | 15 | 45 | 75 | 150 |
+| VOC index | 100 | 150 | 250 | 400 |
+| NOx index | 5 | 20 | 150 | 300 |
+
+- The card only counts the sensors configured in it, so add all of them.
+- If the card overrides thresholds (`co2_thresholds` etc.), change the limits in `aqi_algo.h` to match.
+- On a single reading the card says *Elevated* / *Erhöht* where its overall status says *Fair* / *Akzeptabel*.
+- The German names differ from the card's: its *Ausgezeichnet*, *Mäßig* and *Akzeptabel* are *Sehr gut*, *Mittel* and *Mäßig* on the display.
 
 ## Simulator
 
